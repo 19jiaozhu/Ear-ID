@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Ear-ID · 个人听感实验室 · 听阈补偿与合并导出</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230c1226'/%3E%3Cpath d='M10 32h6l4-13 6 26 5-19 4 6h9' fill='none' stroke='%235de4c7' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='50' cy='32' r='4' fill='%23ffb36b'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<div class="bg-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
+
+<div id="app">
+  <header class="topbar">
+    <a class="brand" href="#" id="brandHome" aria-label="Ear-ID 首页">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="34" height="34"><rect x="1" y="1" width="46" height="46" rx="14" fill="url(#bg1)"/><path d="M8 25h5l3-10 5 20 4-15 3 5h5l2.5-4 2.5 4h4" fill="none" stroke="#5de4c7" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="39" cy="25" r="2.7" fill="#ffb36b"/><defs><linearGradient id="bg1" x1="0" y1="0" x2="48" y2="48"><stop stop-color="#18213f"/><stop offset="1" stop-color="#0b1226"/></linearGradient></defs></svg>
+      </span>
+      <span class="brand-text"><strong>Ear-ID</strong><small>个人听感实验室</small></span>
+    </a>
+    <div class="top-badges">
+      <span class="pill"><i class="dot mint"></i>纯本地运行</span>
+      <span class="pill muted">不联网 · 不上传声音</span>
+      <button class="btn ghost sm panic-btn" id="panicStopBtn" type="button" title="立即停止当前播放的声音（Esc）">■ 停止声音</button>
+    </div>
+  </header>
+
+  <nav class="stepper" id="stepper" aria-label="测试流程">
+    <div class="step" data-step="1"><span class="step-num">1</span><span class="step-label">准备</span></div>
+    <div class="step-line"></div>
+    <div class="step" data-step="2"><span class="step-num">2</span><span class="step-label">双耳听阈</span></div>
+    <div class="step-line"></div>
+    <div class="step" data-step="3"><span class="step-num">3</span><span class="step-label">补偿与合并导出</span></div>
+  </nav>
+
+  <main id="main">
+
+    <!-- ============================== 1. SETUP ============================== -->
+    <section class="screen active" id="screen-setup" aria-labelledby="setup-title">
+      <div class="hero">
+        <div class="eyebrow">PERSONAL HEARING PROFILE · 直通原声基线</div>
+        <h1 id="setup-title">听见属于你的声音<span class="accent-dot">.</span></h1>
+        <p class="lead">用几分钟的纯音听阈测试了解双耳各频段的相对听敏，按左右耳分别计算补偿曲线并导出可导入 Peace / Equalizer APO 的预设；也可以导入你已有的 APO 预设，与听阈补偿按声道精确串联后合并导出。</p>
+        <div class="hero-tags">
+          <span>纯音听阈</span><span>左右耳独立</span><span>听阈驱动补偿</span><span>已有 APO 预设合并</span>
+        </div>
+      </div>
+
+      <div class="grid two">
+        <article class="card">
+          <div class="card-head"><span class="num-tag">01</span><h2>开始前的准备</h2></div>
+          <ul class="checklist">
+            <li><span class="tick">✓</span><div><strong>关闭 Peace 的 EQ / 退出 Peace</strong><small>本次以「直通原声」为基线：关闭 Peace 右上角的电源或直接退出，确保 Peace / Equalizer APO 目前没有对你的耳机做任何处理。</small></div></li>
+            <li><span class="tick">✓</span><div><strong>关闭系统音效与音频增强</strong><small>在系统声音设置中打开你要测试的耳机：关闭空间音效、音频增强 / 音效（如 Windows Sonic、Dolby、DTS 等），也不要开启播放器自带的均衡器。</small></div></li>
+            <li><span class="tick">✓</span><div><strong>安静环境，连接好你的耳机</strong><small>这里适用于任何有线、2.4G 或蓝牙耳机：摘掉其他耳机，把要测试的这副设为系统默认播放设备，确认连接稳定，并暂停会发声的其他应用。</small></div></li>
+            <li><span class="tick">✓</span><div><strong>系统音量保持舒适并全程不变</strong><small>把系统 / 耳机音量设在你平时安静听歌的舒适位置，测试期间不要调整。听阈参考音的响度由右侧卡片中的「参考音音量校准」在页面内调整，不需要去改系统或浏览器混音器。若感到刺耳、耳鸣或不适，立刻停止休息。</small></div></li>
+          </ul>
+          <label class="ack"><input type="checkbox" id="ackCheck"><span>我已完成以上准备，并理解这不是医学听力诊断，只用于个人听感实验参考。</span></label>
+        </article>
+
+        <article class="card">
+          <div class="card-head"><span class="num-tag">02</span><h2>耳机与参考音量</h2></div>
+
+          <div class="device-box">
+            <div>
+              <small class="muted-label">当前输出设备</small>
+              <strong id="outputDeviceName">系统默认输出设备</strong>
+            </div>
+            <button class="btn ghost sm" id="chooseOutputBtn" type="button">选择输出…</button>
+          </div>
+          <p class="tiny" id="outputHint">推荐使用新版 Edge / Chrome。Ear-ID 不会修改系统音频设置；若浏览器不支持在网页内选择输出，请先把要测试的耳机设为系统默认播放设备。</p>
+
+          <div class="sub-head">声道检查</div>
+          <div class="channel-buttons">
+            <button class="btn ghost channel-btn" id="playLeftBtn" type="button"><span class="ear-side">L</span> 左耳提示音</button>
+            <button class="btn ghost channel-btn" id="playRightBtn" type="button"><span class="ear-side">R</span> 右耳提示音</button>
+          </div>
+          <div class="channel-checks">
+            <label><input type="checkbox" id="hearLeft"> 左耳清楚听到</label>
+            <label><input type="checkbox" id="hearRight"> 右耳清楚听到</label>
+          </div>
+          <p class="tiny">先分别点两个按钮确认左右声道没有戴反。提示音音量较小，只需听清方向。</p>
+
+          <div class="divider"></div>
+          <div class="sub-head">参考音音量校准 <span class="hint-inline">听阈阶段的 1 kHz 纯音将以此数字电平为基准</span></div>
+          <div class="ref-row">
+            <output class="ref-readout" id="refPeakOut">−12 dBFS</output>
+            <input type="range" id="refPeakRange" min="-42" max="-7" step="1" value="-12" aria-label="参考音数字峰值电平">
+            <button class="btn ghost sm" id="playRefBtn" type="button">▶ 播放参考音</button>
+          </div>
+          <div class="ref-scale"><span>很轻</span><span>清楚、舒适即可</span><span>较响（上限 −7）</span></div>
+          <p class="tiny">这是 Ear-ID 生成纯音的<strong>数字峰值电平</strong>（不是真实声压级 dB SPL）。系统 / 耳机音量先设在平时安静舒适的位置并全程不变；然后点「播放参考音」，用滑块把 1 kHz 调到<strong>清楚、舒适、不震耳</strong>。听不到就向右调大，最高 −7 dBFS（已为 +6 dB 的测试阶梯预留余量，不会削波）；太响就调小。参考音变响后，测试中的提示音和各个频点会按同一数字电平等比例变化。</p>
+          <div class="safety-note"><span>🛡</span><div>短淡入淡出和防削波余量只是为了避免爆音，不等于听力保护。听阈是很轻的纯音，仍请从小音量开始；如感到刺耳、耳鸣或不适，立即停止并休息。</div></div>
+        </article>
+      </div>
+
+      <div class="start-bar card">
+        <div class="start-info">
+          <div class="big-num">≈ 8–15 <small>分钟</small></div>
+          <div><strong>听阈：双耳 × 9 频点 + 1 kHz 复测</strong><br><span class="muted">可随时退出（未完成不保存进度）；完成后按左右耳分别生成补偿曲线与 APO 预设。</span></div>
+        </div>
+        <button class="btn primary big" id="startThresholdBtn" type="button" disabled>开始听阈测试 <span>→</span></button>
+      </div>
+      <div class="card module-entry">
+        <div class="module-entry-main">
+          <div class="card-head"><span class="num-tag">已有数据</span><h2>有历史听阈报告？直接导入重算</h2></div>
+          <p class="small-note" style="margin-top:0">支持 v1.2 的 <code>earid.report/2.0</code> 与当前 <code>earid.report/3.0</code>、原始 <code>thresholdResult</code>。导入只保留原始测量数据，按<b>当前最新版算法与强度档位</b>重新计算。合并导出的第二来源是「导入已有 APO 预设」，在报告页选择即可。</p>
+        </div>
+        <div class="module-entry-actions">
+          <button class="btn ghost" id="setupImportBtn" type="button">⬆ 导入历史 JSON</button>
+        </div>
+      </div>
+      <p class="disclaimer">Ear-ID 是个人听感与调音实验工具，不是医疗器械，不能用于诊断或治疗听力损失。</p>
+    </section>
+
+    <!-- ============================== 2. THRESHOLD ============================== -->
+    <section class="screen" id="screen-threshold" aria-labelledby="th-title">
+      <div class="section-head">
+        <div><div class="eyebrow">STEP 02 · RELATIVE THRESHOLD</div><h1 id="th-title">双耳相对听阈测试</h1></div>
+        <button class="btn ghost sm" id="th-back-setup" type="button">← 返回准备</button>
+      </div>
+
+      <div id="th-intro" class="card narrow">
+        <div class="intro-icon">🎧</div>
+        <h2>规则很简单：听到就点「听到了」</h2>
+        <div class="rule-grid">
+          <div><span class="rule-ico">🔊</span><h3>纯音短音</h3><p>每个频点会反复播放约 0.85 秒的纯音，音量从参考电平逐级降低或升高，寻找你「刚能听见」的边界。</p></div>
+          <div><span class="rule-ico">👂</span><h3>一次只测一只耳</h3><p>先随机测一只耳，再测另一只；另一个耳朵没有声音。不要凭猜测，听不到就老实地选「没听到」。</p></div>
+          <div><span class="rule-ico">🤫</span><h3>会有静音检查</h3><p>过程中会定期插入没有声音的对照试次，用来检测误报和专注度；它们也使用同样的按钮和重听控件，不会暴露自己是不是静音。</p></div>
+          <div><span class="rule-ico">🔁</span><h3>1 kHz 会测两遍</h3><p>用来评估你这次测试的重复性；如果两次差很多或经常对静音按「听到了」，报告会标为可信度偏低。</p></div>
+        </div>
+        <div class="callout">测试频点：100 · 200 · 400 · 800 · 1k · 1.6k · 3.2k · 6.4k · 12.8k Hz（1 kHz 额外复测一次）。
+          <label class="inline-check"><input type="checkbox" id="include16k"> 额外测 16 kHz（仅记录，不进入补偿计算）</label>
+        </div>
+        <div class="actions-center">
+          <button class="btn ghost" id="th-intro-back" type="button">返回准备</button>
+          <button class="btn primary big" id="th-start-btn" type="button">开始测试 <span>→</span></button>
+        </div>
+        <p class="tiny center">快捷键：<kbd>空格</kbd> = 听到了，<kbd>N</kbd> = 没听到，<kbd>R</kbd> = 再听一次。每个试次最多可重听 1 次；走神或没听清时请重听，不要靠猜。测试时请勿切换音频或调整音量。</p>
+      </div>
+
+      <div id="th-run" class="hidden">
+        <div class="run-top card slim">
+          <div class="run-ear" id="th-run-ear"><span class="ear-dot"></span> 左耳</div>
+          <div class="run-progress-wrap">
+            <div class="run-progress-label"><span id="th-run-progress-label">第 1 / 10 个测点</span><span id="th-run-progress-pct">0%</span></div>
+            <div class="progress"><span id="th-run-progress-bar" style="width:0%"></span></div>
+          </div>
+          <button class="btn ghost sm danger-text" id="th-exit-btn" type="button">退出本次测试</button>
+        </div>
+
+        <div class="card test-stage">
+          <div class="sound-orb" id="th-orb"><span></span><span></span><span></span><i></i></div>
+          <div class="test-status" id="th-status" aria-live="polite">正在准备声音…</div>
+          <p class="test-sub" id="th-sub">请仔细听耳机里的提示音</p>
+          <div class="answer-row">
+            <button class="btn answer heard" id="th-heard-btn" type="button" disabled><span class="key-hint">空格</span><span class="ans-main">听到了</span><span class="ans-sub">Heard</span></button>
+            <button class="btn answer notheard" id="th-notheard-btn" type="button" disabled><span class="key-hint">N</span><span class="ans-main">没听到</span><span class="ans-sub">Didn’t hear</span></button>
+          </div>
+          <div class="replay-row">
+            <button class="btn ghost sm" id="th-replay-btn" type="button" disabled>↻ 没听清？再听一次 <kbd>R</kbd><span id="th-replay-count" class="tiny"></span></button>
+          </div>
+          <div class="trial-meta"><span id="th-trial-meta">左耳 · 第 1 / 10 个测点</span><span class="trial-dots" id="th-trial-dots"></span></div>
+        </div>
+        <p class="tiny center">声音很轻是正常的，说明正在逼近你的听阈边界。没听清或走神时，可按「再听一次」（快捷键 <kbd>R</kbd>，每个试次最多 1 次）重播同一声音；若重听后仍不确定，请选「没听到」，不要靠猜。</p>
+      </div>
+
+      <div id="th-interlude" class="card narrow hidden">
+        <div class="intro-icon">☕</div>
+        <h2 id="th-interlude-title">左耳完成！</h2>
+        <p class="lead center" id="th-interlude-text">喝口水、放松一下。准备好后点击下方按钮，继续测另一只耳。</p>
+        <div class="actions-center">
+          <button class="btn primary big" id="th-continue-btn" type="button">继续测另一只耳 <span>→</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== 2b. THRESHOLD REPORT ============================== -->
+    <section class="screen" id="screen-threshold-report" aria-labelledby="thr-title">
+      <div class="section-head">
+        <div><div class="eyebrow">STEP 02 · RESULT</div><h1 id="thr-title">你的双耳相对听敏曲线</h1></div>
+        <div class="head-actions">
+          <button class="btn ghost sm" id="thr-import-btn" type="button">⬆ 导入历史 JSON</button>
+          <button class="btn ghost sm" id="thr-retest-btn" type="button">重测听阈</button>
+          <button class="btn primary" id="thr-continue-btn" type="button">继续：生成补偿预设 <span>→</span></button>
+        </div>
+      </div>
+      <div id="th-report-content"></div>
+    </section>
+
+    <!-- ============================== 4. REPORT / COMBINED EXPORT ============================== -->
+    <section class="screen" id="screen-report" aria-labelledby="rep-title">
+      <div class="section-head">
+        <div><div class="eyebrow">STEP 03 · COMPENSATION &amp; COMBINED EXPORT</div><h1 id="rep-title">听阈补偿与合并导出</h1></div>
+        <div class="head-actions">
+          <button class="btn ghost sm" id="reportImportBtn" type="button">⬆ 导入 JSON</button>
+          <button class="btn ghost sm" id="restartBtn" type="button">↻ 重新开始</button>
+        </div>
+      </div>
+      <div id="report-content"></div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <span>Ear-ID v3.0 · 本地离线 · 通用耳机听阈补偿与合并导出工具</span>
+    <span>不是医疗器械 · 不替代专业听力检查 · 不自动修改系统设置</span>
+  </footer>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<input type="file" id="importFileInput" accept=".json,application/json" class="hidden" aria-hidden="true">
+
+<script src="assets/dsp.js"></script>
+<script src="assets/report-io.js"></script>
+<script src="assets/apo.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
