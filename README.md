@@ -1,4 +1,4 @@
-# Ear-ID · 通用耳机听阈补偿与合并导出工具
+# Ear-ID · 耳机听阈补偿测试与APO预设合并工具
 
 <p align="center"><img src="docs/images/brand.png" width="260" alt="Ear-ID · 个人听感实验室"></p>
 
